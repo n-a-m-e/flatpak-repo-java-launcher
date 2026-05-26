@@ -1,0 +1,21 @@
+name: Build and Publish Flatpaks
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 3 * * *"
+
+permissions:
+  contents: write
+  actions: write
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    uses: n-a-m-e/flatpak-build-template/.github/workflows/publish.yml@main
+    with:
+      app-id: io.github.overwatcheddude.flatpak_java_launcher
+      source-git: https://github.com/overwatcheddude/Flatpak_Java_Launcher.git
+      rebuild-trigger: |
+        git java_launcher https://github.com/overwatcheddude/Flatpak_Java_Launcher.git main
